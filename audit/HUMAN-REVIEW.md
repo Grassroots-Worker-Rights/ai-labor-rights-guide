@@ -1,16 +1,16 @@
 # HUMAN-REVIEW — Greek Labour-Law Corpus Audit (consolidated)
 
-**Date:** 2026-07-13. Consolidated queue of items a human εργατολόγος should verify, grouped by severity. Every item was either NOT edited, edited conservatively, or resolved-with-a-caveat under the adversarial gate ("no assertion without independent primary-source confirmation"). Counts: **HIGH 8 · MEDIUM 49 · LOW/cosmetic 77**.
+**Date:** 2026-07-13 (updated 2026-12-08, Pass 2). Consolidated queue of items a human εργατολόγος should verify, grouped by severity. Every item was either NOT edited, edited conservatively, or resolved-with-a-caveat under the adversarial gate ("no assertion without independent primary-source confirmation"). Counts: **HIGH 7 open (1 resolved) · MEDIUM 49 · LOW/cosmetic 77**.
 
 ---
 
-## ⚠ HIGH — accuracy risk; a human εργατολόγος MUST check (8)
+## ⚠ HIGH — accuracy risk; a human εργατολόγος MUST check (7 open · 1 resolved)
 
 ### 1. CONTESTED adult break rule (>4h vs >6h) — `orario/ores-ergasias.md` (lines ~27-28)
 LEFT UNCHANGED per instruction. Base ΠΔ 88/1999 art.4 = break when work >6h; Ν.4808/2021 art.56 may set a 15–30 min break when work exceeds **4h**. Live hli.gov.gr (ΠΔ 88/1999 art.4 as replaced by Ν.4808/2021 art.56) gives the CURRENT rule as **"15–30 min when daily work exceeds 4 continuous hours"** → the corpus's separate ">6h → 30min" tier appears fabricated. CURRENCY-BRIEF reflects PRE-2021 text; primary reflects post-2021. **Reconcile ΠΔ 88/1999 art.4 as amended, then decide: consolidate to a single ">4h → 15–30min" tier or keep.** ΚΕΔ mapping if edited: art.172.
 
-### 2. "+50% αυτόματη προσαύξηση" on unpaid δώρα (no primary basis) — `misthos/doro-xristougennon.md` & `doro-pasxa.md`
-LEFT AS-IS (pre-existing corpus content; cannot prove the negative to gate standard). **No primary source supports an automatic 50% civil surcharge.** Confirmed consequences: δεδουλευμένη αποδοχή + τόκος υπερημερίας + 5-yr παραγραφή; criminal ΑΝ 690/1945 (≤6mo + fine, αυτόφωρο); administrative fine by Επιθεώρηση Εργασίας. One WebSearch loosely mentioned a *criminal fine* "25%–50%" (a range, not an automatic civil top-up). **Recommendation: remove "+50% αυτόματα" OR replace with the confirmed regime.** Src: odigostoupoliti.eu; tovima.gr.
+### 2. ~~"+50% αυτόματη προσαύξηση" on unpaid δώρα (no primary basis) — `misthos/doro-xristougennon.md` & `doro-pasxa.md`~~ — **RESOLVED (2026-12-08, Pass 2)**
+**Resolved in Pass 2:** The unverified "+50% αυτόματα" civil surcharge (Κυρώσεις item 1 and closing sentence) has been removed from both `misthos/doro-xristougennon.md` and `misthos/doro-pasxa.md` (see `audit/changelog/human-review-pass.md`). Original audit note: No primary source supported an automatic 50% civil surcharge; confirmed consequences are δεδουλευμένη αποδοχή + τόκος υπερημερίας + 5-yr παραγραφή, criminal ΑΝ 690/1945 (≤6mo + fine, αυτόφωρο), and administrative fine by Επιθεώρηση Εργασίας. Src: odigostoupoliti.eu; tovima.gr.
 
 ### 3. "Αυτόματα 12 μήνες" ιατροφαρμακευτική κάλυψη post-unemployment (unverified) — `anergia/epidoma.md` (~line 74) + `anergia/index.md` (~24, ~44, ~53)
 NOT EDITED (4 occurrences). No primary source confirms a flat, universal, automatic **12-month** health-coverage rule from the last insurance day. Historically ασφαλιστική ικανότητα for the unemployed **scales with insurance days/benefit status** (+ special extensions e.g. Ν.4611/2019). **Verify vs e-EFKA/ΕΟΠΥΥ + Ν.4611/2019, then correct all four spots consistently.** Confidence it is safe as written: LOW.

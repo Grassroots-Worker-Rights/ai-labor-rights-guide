@@ -1,8 +1,46 @@
 # CHANGELOG — Greek Labour-Law Corpus Audit (consolidated)
 
+## Pass 2 — Human Legal Review & Editorial Pass (2026-12-08)
+
+**Date:** 2026-12-08 · **Editor role:** human legal review / editorial pass · **Detailed log:** `audit/changelog/human-review-pass.md`.
+**Edit count (Pass 2):** **47 edits** across 34 files — **36 substantive edits** (23 files) + **11 copy-editing / grammatical fixes** (11 files).
+**Resolves:** `HUMAN-REVIEW.md` HIGH #2 (+50% automatic civil surcharge on unpaid δώρα).
+
+### Substantive edits (36 across 23 files)
+
+- **misthos/doro-xristougennon.md & misthos/doro-pasxa.md:** **[RESOLVES HUMAN-REVIEW HIGH #2]** Removed unverified «+50% αυτόματη προσαύξηση» civil surcharge from both files (Κυρώσεις pt.1 & closing CTA).
+- **misthos/oromisthio.md:** Clarified employer cannot unilaterally impose leave without request; added 50% summer-leave rule (1 Μαΐου–30 Σεπτεμβρίου).
+- **adeies/adia-gamos.md:** Pinned ΔΥΠΑ parental-leave allowance to «τους 2 πρώτους μήνες».
+- **adeies/eidikes-adeies.md:** Added student exam-leave proof & Open Universities eligibility (έγγρ. Υπ. Εργασίας 2674/2002); clarified Ν.4808/2021 art. 41 disabled-child 1h/day reduction entails proportional pay cut.
+- **adeies/etisia-adia.md:** Added explicit 31/03 next-year carry-over obligation (Ν.4808/2021 art. 61) to the refusal/compensation bullet.
+- **adeies/mitrotita.md:** Added reference to ΥΑ 19794/14-07-2026 (ΦΕΚ Β΄ 4631/24-07-2026).
+- **anergia/epidoma.md:** Added «έντυπο ΕΡΓΑΝΗ» among accepted dismissal documents.
+- **apolysi/adiki-apolysi.md:** Added complete verbatim statutory list of dismissal-nullity grounds (ΚΕΔ ΠΔ 62/2025 art. 350 §1, α–γιδ).
+- **apolysi/apozimiossi.md:** Removed «ή απαλλάσσεσαι» during notice period + added written-agreement warning against deemed-resignation risk; removed abolished Ειρηνοδικείο (Μονομελές Πρωτοδικείο only).
+- **apolysi/ptoxeisi-ergodoti.md:** Added caveat that post-bankruptcy dismissal by trustee due to cessation of operations is valid without severance; added court-registry claim-filing procedure (αναγγελία πτωχευτικών απαιτήσεων); renamed fund references to «Λογαριασμός προστασίας εργαζομένων από την αφερεγγυότητα του εργοδότη (ΔΥΠΑ)».
+- **syntaxi/ilikia-syntaxis.md:** Added warning that e-EFKA requires resignation for disability pension per internal circular.
+- **symvasi/sse.md:** **[SUPERSEDES Pass 1 SS1]** Extension threshold >50% → **>40%**; **[UPDATES Pass 1 SS3]** added full μετενέργεια of all normative terms for ΣΣΕ concluded after 16.02.2026 (Ν.5278/2026 art. 8); added exhaustive sector list (α–θ) for unilateral ΟΜΕΔ arbitration recourse.
+- **symvasi/index.md:** **[SUPERSEDES Pass 1 IX3 & IX4]** Extension threshold >50% → **>40%**; replaced post-3-month limited μετενέργεια with full μετενέργεια of all normative terms (Ν.5278/2026 art. 8); removed «ή έργο» from fixed-term summary; «Κατάγγελλε» → «Υπόβαλλε καταγγελία».
+- **symvasi/egsee.md:** Added statutory minimum-wage regime framing (Ν.4093/2012 υποπαρ. ΙΑ.11, Ν.4172/2013 art. 103); added post-12.11.2012 Ν.4093/2012 rule limiting non-member employers' binding to non-wage ΕΓΣΣΕ terms.
+- **symvasi/apergia.md:** Renamed «Συμπαθητική απεργία» → «Απεργία αλληλεγγύης»; added definition of καταχρηστική απεργία (Constitution art. 25 §3, ΑΚ 281); added >5 consecutive working days deemed-resignation warning under safety personnel.
+- **symvasi/meriki-apasxolisi.md:** **[SUPERSEDES Pass 1 GAP-1 consent phrasing]** Replaced blanket consent with statutory good-faith duty to perform additional work + right to refuse only when requested routinely (Ν.3899/2010 art. 17, as am. Ν.4635/2019).
+- **symvasi/ek-peritropis.md:** **[UPDATES Pass 1 WRONG-1]** Clarified consultation need not result in agreement; added 4th condition (unilateral imposition must cover all employees of the enterprise).
+- **symvasi/orismenu.md:** Replaced brief premature-termination bullets with full ΑΚ 672–673 analysis (σπουδαίος λόγος, nullity without σπουδαίος λόγος → μισθοί υπερημερίας under ΑΚ 174, 180, 349, 350, 655, 656, 672, 673).
+- **symvasi/epochiaki.md:** Pinned >3-year conversion threshold for successive fixed-term contracts without objective reason (Π.Δ. 81/2003 art. 5, Π.Δ. 180/2004 art. 3, Ν.3986/2011 art. 41).
+- **symvasi/kanonismos-ergasias.md:** Replaced absolute ban on monetary fines with statutory cap up to 25% of daily wage / 1/25 of monthly salary (Ν.Δ. 3789/1957).
+- **symvasi/oikiakoi-misthwtoi.md:** Added εργόσημο contract reservation (Ν.3863/2010 art. 20).
+- **symvasi/sympono-symviosis.md:** Pinned bereavement leave to 2 paid days (ΕΓΣΣΕ 2002–2003 art. 9 & ΕΓΣΣΕ 2010–2012 art. 8 for relatives by marriage).
+
+### Copy-editing / grammatical fixes (11 files)
+- `anergia/index.md` («υπόβαλλε αίτηση»), `apolysi/omadikes-apolysi.md` («στη ΔΥΠΑ»), `orario/tilergasia.md` (removed «(Τηλεωφελέν)»), `symvasi/anaggelia-proslipsis.md` («μέσω»), `symvasi/aoristu.md` («οι πρώτοι έξι μήνες»), `symvasi/diathesimotita.md`, `symvasi/matiteia.md` («Η ΔΥΠΑ»), `symvasi/oikodomoi.md` («με χρονοσήμανση»), `symvasi/prosorini-apasxolisi.md`, `symvasi/sexualiki-parenoxlisi.md`, `symvasi/vlaptiki-metavoli.md` («Καθαίρεση από θέση ευθύνης»).
+
+---
+
+## Pass 1 — Initial Legal-Accuracy Audit (2026-07-13)
+
 **Date:** 2026-07-13 · **Editor role:** εργατολόγος / social-insurance specialist (adversarial-gate verification — every edit independently re-verified against a primary/authoritative source BEFORE applying). ΚΕΔ (Κώδικας Εργατικού Δικαίου) article numbers per `audit/KED-MAP.md`, compiled from the official ΦΕΚ Α΄121/11.07.2025 (ΠΔ 62/2025). Min-wage amounts €920/€41,09 (ΚΥΑ 8934/2026, ΦΕΚ Β΄1759/27.03.2026) independently confirmed and left unchanged.
 
-## Total edit count: 589
+### Total edit count (Pass 1): 589
 
 - **397 substantive content edits** across 19 topic batches.
 - **192 structural / consistency changes** (69 navigation + 123 corpus-wide sweeps).
