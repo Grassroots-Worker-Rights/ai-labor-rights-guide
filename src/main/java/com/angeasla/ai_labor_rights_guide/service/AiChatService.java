@@ -86,6 +86,12 @@ public class AiChatService {
             log.warn("Chat response had no result/output (e.g. token budget exhausted mid-tool-chain)");
             return "Συγγνώμη, δεν μπόρεσα να ολοκληρώσω την απάντηση. Δοκίμασε ξανά.";
         }
+        String finishReason = response.getResult().getMetadata() != null
+                ? response.getResult().getMetadata().getFinishReason()
+                : null;
+        if ("LENGTH".equalsIgnoreCase(finishReason)) {
+            log.warn("Chat response truncated by max-tokens ceiling (finishReason=LENGTH)");
+        }
         return response.getResult().getOutput().getText();
     }
 
