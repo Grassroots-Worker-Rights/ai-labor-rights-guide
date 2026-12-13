@@ -86,8 +86,19 @@ class CalculatorTest {
     }
 
     @Test
+    void grossToNet_employerEfkaCeiling() {
+        // Above the €7,761.94 monthly ceiling, BOTH employee and employer EFKA cap at the ceiling.
+        var hi = WageCalculators.grossToNet(10_000, 0, 14, false);
+        assertEquals(CalcConstants.round2(CalcConstants.EFKA_MONTHLY_CEILING * CalcConstants.EFKA_EMPLOYEE_RATE),
+                hi.efkaEmployee(), EPS);
+        assertEquals(CalcConstants.round2(CalcConstants.EFKA_MONTHLY_CEILING * CalcConstants.EFKA_EMPLOYER_RATE),
+                hi.efkaEmployer(), EPS);
+        assertEquals(CalcConstants.round2(10_000 + hi.efkaEmployer()), hi.employerCost(), EPS);
+    }
+
+    @Test
     void overtimeRates_table() {
-        // matches KEPEA's per-hour table for €1000 salaried (×0.006 base)
+        // matches KEPEA's per-hour table for €1000 salaried (×0.006 base at 40h/wk)
         var r = WageCalculators.overtimeRates(1000, 0, 1000, false);
         assertEquals(6.00, r.hourlyRate(), EPS);
         assertEquals(7.20, r.overwork(), EPS);
@@ -97,6 +108,16 @@ class CalculatorTest {
         assertEquals(7.50, r.totalNightRate(), EPS);
         assertEquals(7.80, r.sixthDayStandard(), EPS);
         assertEquals(8.40, r.sixthDayShift(), EPS);
+
+        // Custom contractual weekly hours: (salary / 25) × (6 / weeklyHours)
+        // Part-time 20h/wk at €500/mo has the exact same hourly rate (€6.00) as 40h/wk at €1000/mo.
+        var pt = WageCalculators.overtimeRates(500, 0, 500, false, 20.0);
+        assertEquals(6.00, pt.hourlyRate(), EPS);
+        assertEquals(7.50, pt.totalNightRate(), EPS);
+
+        // Daily-wage worker (€40/day = €1000/mo via ×25) → €40 × 6/40 = €6.00/h
+        var dw = WageCalculators.overtimeRates(40 * 25, 0, 40 * 25, false, 40.0);
+        assertEquals(6.00, dw.hourlyRate(), EPS);
     }
 
     // ---- Night work ----
@@ -131,6 +152,7 @@ class CalculatorTest {
         assertEquals(420.05, PensionCalculators.nationalPension(17, 40, 67).monthlyAmount(), EPS);
         assertEquals(335.15, PensionCalculators.nationalPension(20, 30, 67).monthlyAmount(), EPS);
         assertEquals(0.00, PensionCalculators.nationalPension(14, 40, 67).monthlyAmount(), EPS);
+        assertEquals(0.00, PensionCalculators.nationalPension(20, 14, 67).monthlyAmount(), EPS);
     }
 
     // ---- Contributory pension (Ν.4670/2020 ladder) ----

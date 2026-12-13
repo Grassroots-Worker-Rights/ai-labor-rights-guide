@@ -16,8 +16,9 @@ public final class BonusCalculators {
     private static final int EASTER_FULL_DAYS = 120;   // 15 daily-wage blocks × 8
     private static final int EASTER_BLOCK = 8;
     private static final double EASTER_MAX_UNITS = 15;
-    private static final int XMAS_FULL_DAYS = 245;      // calendar days May 1–Dec 31 (full-period gate)
+    private static final int XMAS_FULL_DAYS = 238;     // 2/25 per 19 days reaches 25/25 at 237.5 → ≥238 calendar days = full bonus
     private static final int XMAS_BLOCK = 19;
+    private static final int ROTATIONAL_BLOCK = 8;     // εκ περιτροπής: 1 daily wage per 8 actual days worked (ΚΥΑ 19040/1981 & ΚΕΠΕΑ)
     private static final double XMAS_MAX_UNITS = 25;
 
     public record BonusResult(double amount, double base, double units) {
@@ -48,13 +49,19 @@ public final class BonusCalculators {
         return withIncrement(base, ratio * EASTER_MAX_UNITS);
     }
 
-    /** Daily-paid / part-time: 1 daily wage per 8-day block (cap 15 units). */
-    public static BonusResult easterDaily(double dailyWage, int workedDays) {
-        double units = Math.min(workedDays / (double) EASTER_BLOCK, EASTER_MAX_UNITS);
+    /** Full-time daily-paid (εργατοτεχνίτης): 1 daily wage per 8 calendar days of employment (cap 15 units). */
+    public static BonusResult easterDaily(double dailyWage, int calendarDays) {
+        double units = Math.min(calendarDays / (double) EASTER_BLOCK, EASTER_MAX_UNITS);
         return withIncrement(dailyWage * units, units);
     }
 
-    /** Hourly / variable: average daily wage × (calendar days / 8) (cap 15 units). */
+    /** Rotational / intermittent (εκ περιτροπής): 1 daily wage per 8 actual days worked (cap 15 units, ΚΕΠΕΑ/ΚΥΑ 19040/1981). */
+    public static BonusResult easterRotational(double dailyWage, int actualDaysWorked) {
+        double units = Math.min(actualDaysWorked / (double) ROTATIONAL_BLOCK, EASTER_MAX_UNITS);
+        return withIncrement(dailyWage * units, units);
+    }
+
+    /** Hourly / variable (daily schedule): average daily wage × (calendar days / 8) (cap 15 units). */
     public static BonusResult easterHourly(double totalEarnings, int actualDaysWorked, int calendarDays) {
         if (actualDaysWorked <= 0) {
             return new BonusResult(0, 0, 0);
@@ -66,24 +73,31 @@ public final class BonusCalculators {
 
     // ---- Christmas (period 1 May – 31 Dec) ----
 
-    /** Salaried: full period → 1 monthly salary; else 2/25 of salary per 19-day block. */
-    public static BonusResult christmasSalaried(double monthlySalary, int workedDays) {
-        if (workedDays >= XMAS_FULL_DAYS) {
+    /** Salaried: full period (≥238 calendar days) → 1 monthly salary; else 2/25 of salary per 19 calendar days. */
+    public static BonusResult christmasSalaried(double monthlySalary, int calendarDays) {
+        if (calendarDays >= XMAS_FULL_DAYS) {
             return withIncrement(monthlySalary, XMAS_MAX_UNITS);
         }
-        double units = Math.min((workedDays / (double) XMAS_BLOCK) * 2, XMAS_MAX_UNITS);
-        // Cap the base at one monthly salary so the 238–244-day band can't exceed the full-period bonus.
-        double base = Math.min((workedDays / (double) XMAS_BLOCK) * (monthlySalary * 2.0 / 25.0), monthlySalary);
+        double units = Math.min((calendarDays / (double) XMAS_BLOCK) * 2, XMAS_MAX_UNITS);
+        double base = Math.min((calendarDays / (double) XMAS_BLOCK) * (monthlySalary * 2.0 / 25.0), monthlySalary);
         return withIncrement(base, units);
     }
 
-    /** Daily-paid / part-time: 2 daily wages per 19-day block (cap 25 units). */
-    public static BonusResult christmasDaily(double dailyWage, int workedDays) {
-        double units = Math.min((workedDays / (double) XMAS_BLOCK) * 2, XMAS_MAX_UNITS);
+    /** Full-time daily-paid (εργατοτεχνίτης): 2 daily wages per 19 calendar days of employment (cap 25 units). */
+    public static BonusResult christmasDaily(double dailyWage, int calendarDays) {
+        double units = (calendarDays >= XMAS_FULL_DAYS)
+                ? XMAS_MAX_UNITS
+                : Math.min((calendarDays / (double) XMAS_BLOCK) * 2, XMAS_MAX_UNITS);
         return withIncrement(dailyWage * units, units);
     }
 
-    /** Hourly / variable: average daily wage × units (25 if full period, else 2 per 19-day block). */
+    /** Rotational / intermittent (εκ περιτροπής): 1 daily wage per 8 actual days worked (cap 25 units, ΚΥΑ 19040/1981 & ΚΕΠΕΑ). */
+    public static BonusResult christmasRotational(double dailyWage, int actualDaysWorked) {
+        double units = Math.min(actualDaysWorked / (double) ROTATIONAL_BLOCK, XMAS_MAX_UNITS);
+        return withIncrement(dailyWage * units, units);
+    }
+
+    /** Hourly / variable (daily schedule): average daily wage × units (25 if ≥238 calendar days, else 2 per 19 calendar days). */
     public static BonusResult christmasHourly(double totalEarnings, int actualDaysWorked, int calendarDays) {
         if (actualDaysWorked <= 0) {
             return new BonusResult(0, 0, 0);

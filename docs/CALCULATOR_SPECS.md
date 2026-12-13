@@ -135,24 +135,29 @@ DAILY_WAGE: `leavePay = paidDays*amount`, `bonusCap = amount*13`.
 **Increment (all variants): `× (1 + 1/24)`** (επίδομα αδείας, legally mandatory). Use `1.0/24.0` exactly — not the truncated `0.04166`.
 Period boundaries (legal reference): Easter **1 Jan–30 Apr** (full denom 120 days); Christmas **1 May–31 Dec** (full denom 237.5). Day counts inclusive `(end-start)+1`, ratio capped at 1. Daily wage from monthly = `/25`.
 
-- **easter-full (salaried):** `base = salary*0.5 * min(worked/120,1)`. *(Drop Angular's `salary/30`; use `salary×days/120` which equals the ½-salary/15-per-8-days rule.)*
-- **easter-part-time / daily:** `base = dailyWage * (worked/8)` (cap 15 units).
-- **easter-hourly:** `avg = totalEarnings/actualDaysWorked`; `base = avg * (calDays/8)` (cap 15).
-- **xmas-full (salaried):** full period → `base = salary`; else `base = (worked/19)*(salary*2/25)`.
-- **xmas-part-time / daily:** `base = dailyWage * (worked/19)*2` (cap 25). **Corrected from Angular's `/8`.**
-- **xmas-hourly:** `avg = totalEarnings/actualDaysWorked`; full → 25 units; else `(calDays/19)*2` (cap 25); `base = avg*units`.
+- **easter-full (salaried):** `base = salary*0.5 * min(worked/periodDays,1)` (`periodDays = 121` in leap years, else `120`).
+- **easter-daily (full-time εργατοτεχνίτης):** `base = dailyWage * (calendarDays/8)` (cap 15 units).
+- **easter-rotational (εκ περιτροπής):** `base = dailyWage * (actualDaysWorked/8)` (cap 15 units, ΚΥΑ 19040/1981 & ΚΕΠΕΑ).
+- **easter-hourly (daily schedule):** `avg = totalEarnings/actualDaysWorked`; `base = avg * (calDays/8)` (cap 15).
+- **xmas-full (salaried):** `calendarDays ≥ 238` → `base = salary`; else `base = (calendarDays/19)*(salary*2/25)` (cap `salary`).
+- **xmas-daily (full-time εργατοτεχνίτης):** `base = dailyWage * (calendarDays/19)*2` (cap 25; ≥238 calendar days → 25).
+- **xmas-rotational (εκ περιτροπής):** `base = dailyWage * (actualDaysWorked/8)` (cap 25 units, ΚΥΑ 19040/1981 & ΚΕΠΕΑ — **1 daily wage per 8 actual days worked**).
+- **xmas-hourly (daily schedule):** `avg = totalEarnings/actualDaysWorked`; `calendarDays ≥ 238` → 25 units; else `(calDays/19)*2` (cap 25); `base = avg*units`.
 
 Vectors (factor 25/24 ≈ 1.041667):
 | variant | input | expected |
 |---|---|---|
 | easter-full | salary 1000, full | 520.83 |
 | easter-full | salary 1000, worked 60 | 260.42 |
-| easter-daily | dw 35, worked 64 | 291.67 |
+| easter-daily | dw 35, cal 64 | 291.67 |
+| easter-rotational | dw 48, actual 64 | 400.00 |
 | easter-hourly | earn 1200, actual 30, cal 64 | 333.33 |
-| xmas-full | salary 1000, full | 1041.67 |
-| xmas-full | salary 1000, worked 95 | 416.67 |
-| xmas-daily | dw 38.46, worked 65 | 274.13 |
-| xmas-hourly | earn 2500, actual 65, cal 65 | 274.13 |
+| xmas-full | salary 1000, full (≥238) | 1041.67 |
+| xmas-full | salary 1000, cal 95 | 416.67 |
+| xmas-daily | dw 48, cal 95 | 500.00 |
+| xmas-rotational | dw 40, actual 64 | 333.33 |
+| xmas-rotational | dw 48, actual 80 | 500.00 |
+| xmas-hourly | earn 1440, actual 30, cal 95 | 500.00 |
 
 ---
 

@@ -73,7 +73,7 @@ public final class WageCalculators {
         double monthlyTax = annualTax / mult;
 
         double net = monthlyGross - monthlyEfka - monthlyTax;
-        double efkaEmployer = monthlyGross * EFKA_EMPLOYER_RATE;
+        double efkaEmployer = Math.min(monthlyGross, EFKA_MONTHLY_CEILING) * EFKA_EMPLOYER_RATE;
         double effRate = (monthlyTax / monthlyGross) * 100;
 
         return new GrossToNetResult(round2(net), round2(monthlyEfka), round2(monthlyTax),
@@ -138,7 +138,17 @@ public final class WageCalculators {
     }
 
     /**
-     * Full overtime/surcharge rate table for a salary (what the UI dialog displays).
+     * Full overtime/surcharge rate table for a salary (what the UI dialog displays), assuming a 40-hour
+     * contractual workweek ({@code salary × 0.006}).
+     */
+    public static OvertimeRatesResult overtimeRates(double monthlySalary, double hourlyWage,
+                                                    double legalMonthlySalary, boolean sixDay) {
+        return overtimeRates(monthlySalary, hourlyWage, legalMonthlySalary, sixDay, 40.0);
+    }
+
+    /**
+     * Full overtime/surcharge rate table for a salary with explicit contractual weekly hours
+     * ({@code (salary / 25) × (6 / weeklyHours)}; defaults to 40h ⇒ {@code × 0.006} when {@code weeklyHours <= 0}).
      *
      * <p><b>Night-premium base (intentional mix):</b> the +25% night increment is reckoned on the
      * <i>legal/minimum</i> hourly wage ({@code legalMonthlySalary} — the ΣΕΠΕ basis for the night
@@ -148,9 +158,10 @@ public final class WageCalculators {
      * {@code legalMonthlySalary} is omitted (0) it falls back to the actual wage and the bases coincide.
      */
     public static OvertimeRatesResult overtimeRates(double monthlySalary, double hourlyWage,
-                                                    double legalMonthlySalary, boolean sixDay) {
-        double hourly = resolveHourly(monthlySalary, hourlyWage, sixDay);
-        double legalHourly = legalMonthlySalary > 0 ? resolveHourly(legalMonthlySalary, 0, sixDay) : hourly;
+                                                    double legalMonthlySalary, boolean sixDay, double weeklyHours) {
+        double effectiveWeeklyHours = weeklyHours > 0 ? weeklyHours : 40.0;
+        double hourly = resolveHourly(monthlySalary, hourlyWage, effectiveWeeklyHours);
+        double legalHourly = legalMonthlySalary > 0 ? resolveHourly(legalMonthlySalary, 0, effectiveWeeklyHours) : hourly;
         double nightIncrement = legalHourly * 0.25;   // night +25% on the legal/min wage (see javadoc)
         return new OvertimeRatesResult(
                 round2(hourly),
@@ -164,14 +175,22 @@ public final class WageCalculators {
                 round2(hourly * 1.40));  // 6η ημέρα συνεχούς λειτουργίας +40% (per hour)
     }
 
-    /** Legal hourly wage = monthlySalary × 0.006 (the ΣΕΠΕ/KEPEA ωρομίσθιο); or the explicit hourly wage. */
+    /** Legal hourly wage = monthlySalary × 0.006 (the 40h ΣΕΠΕ/KEPEA ωρομίσθιο); or the explicit hourly wage. */
     private static double resolveHourly(double monthlySalary, double hourlyWage, boolean sixDay) {
+        return resolveHourly(monthlySalary, hourlyWage, 40.0);
+    }
+
+    /** Legal hourly wage = (monthlySalary / 25) × (6 / weeklyHours) (= ×0.006 at 40h); or the explicit hourly wage. */
+    private static double resolveHourly(double monthlySalary, double hourlyWage, double weeklyHours) {
         if (hourlyWage > 0) {
             return hourlyWage;
         }
         if (monthlySalary <= 0) {
             throw new IllegalArgumentException("either monthlySalary or hourlyWage must be > 0");
         }
-        return monthlySalary * LEGAL_HOURLY_FACTOR;
+        if (weeklyHours <= 0 || Math.abs(weeklyHours - 40.0) < 1e-9) {
+            return monthlySalary * LEGAL_HOURLY_FACTOR;
+        }
+        return (monthlySalary / DAYS_PER_MONTH_5DAY) * (6.0 / weeklyHours);
     }
 }

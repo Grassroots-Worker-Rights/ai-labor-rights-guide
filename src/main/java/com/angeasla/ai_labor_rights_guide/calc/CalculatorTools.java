@@ -95,11 +95,18 @@ public class CalculatorTools {
         return BonusCalculators.easterSalaried(monthlySalary, workedDays, java.time.Year.now().getValue());
     }
 
-    @Tool(description = "Υπολογίζει το Δώρο Πάσχα για ημερομίσθιο/μερικής απασχόλησης. Χρησιμοποίησε ΠΑΝΤΑ αυτό το εργαλείο — μην υπολογίζεις εσύ.")
+    @Tool(description = "Υπολογίζει το Δώρο Πάσχα για ημερομίσθιο (εργατοτεχνίτη πλήρους/καθημερινής απασχόλησης, βάσει ημερολογιακών ημερών 1/1–30/4). Χρησιμοποίησε ΠΑΝΤΑ αυτό το εργαλείο — μην υπολογίζεις εσύ.")
     public BonusCalculators.BonusResult easterBonusDaily(
             @ToolParam(description = "Ημερομίσθιο σε ευρώ") double dailyWage,
-            @ToolParam(description = "Ημέρες εργασίας στην περίοδο 1/1–30/4") int workedDays) {
+            @ToolParam(description = "Ημερολογιακές ημέρες διάρκειας εργασιακής σχέσης στην περίοδο 1/1–30/4") int workedDays) {
         return BonusCalculators.easterDaily(dailyWage, workedDays);
+    }
+
+    @Tool(description = "Υπολογίζει το Δώρο Πάσχα για εκ περιτροπής (διαλείπουσα) εργασία: 1 ημερομίσθιο ανά 8 πραγματοποιηθέντα ημερομίσθια (πραγματικές ημέρες εργασίας 1/1–30/4). Χρησιμοποίησε ΠΑΝΤΑ αυτό το εργαλείο — μην υπολογίζεις εσύ.")
+    public BonusCalculators.BonusResult easterBonusRotational(
+            @ToolParam(description = "Ημερομίσθιο σε ευρώ (ή συγκρίσιμος μισθός πλήρους απασχόλησης ÷ 25)") double dailyWage,
+            @ToolParam(description = "Πραγματικές ημέρες εργασίας (πραγματοποιηθέντα ημερομίσθια) στην περίοδο 1/1–30/4") int actualDaysWorked) {
+        return BonusCalculators.easterRotational(dailyWage, actualDaysWorked);
     }
 
     @Tool(description = "Υπολογίζει το Δώρο Πάσχα για ωρομίσθιο/κυμαινόμενες αποδοχές. Χρησιμοποίησε ΠΑΝΤΑ αυτό το εργαλείο — μην υπολογίζεις εσύ.")
@@ -113,15 +120,22 @@ public class CalculatorTools {
     @Tool(description = "Υπολογίζει το Δώρο Χριστουγέννων για μισθωτό (Ν.1082/1980, ΚΥΑ 19040/1981). Χρησιμοποίησε ΠΑΝΤΑ αυτό το εργαλείο — μην υπολογίζεις εσύ.")
     public BonusCalculators.BonusResult christmasBonus(
             @ToolParam(description = "Μηνιαίος μισθός σε ευρώ") double monthlySalary,
-            @ToolParam(description = "Ημερολογιακές ημέρες εργασίας στην περίοδο 1/5–31/12 (πλήρης περίοδος ≥245)") int workedDays) {
+            @ToolParam(description = "Ημερολογιακές ημέρες εργασίας στην περίοδο 1/5–31/12 (πλήρης περίοδος ≥238)") int workedDays) {
         return BonusCalculators.christmasSalaried(monthlySalary, workedDays);
     }
 
-    @Tool(description = "Υπολογίζει το Δώρο Χριστουγέννων για ημερομίσθιο/μερικής απασχόλησης. Χρησιμοποίησε ΠΑΝΤΑ αυτό το εργαλείο — μην υπολογίζεις εσύ.")
+    @Tool(description = "Υπολογίζει το Δώρο Χριστουγέννων για ημερομίσθιο (εργατοτεχνίτη πλήρους/καθημερινής απασχόλησης: 2 ημερομίσθια ανά 19 ημερολογιακές ημέρες στην περίοδο 1/5–31/12). Χρησιμοποίησε ΠΑΝΤΑ αυτό το εργαλείο — μην υπολογίζεις εσύ.")
     public BonusCalculators.BonusResult christmasBonusDaily(
             @ToolParam(description = "Ημερομίσθιο σε ευρώ") double dailyWage,
-            @ToolParam(description = "Ημέρες εργασίας στην περίοδο 1/5–31/12") int workedDays) {
+            @ToolParam(description = "Ημερολογιακές ημέρες διάρκειας εργασιακής σχέσης στην περίοδο 1/5–31/12") int workedDays) {
         return BonusCalculators.christmasDaily(dailyWage, workedDays);
+    }
+
+    @Tool(description = "Υπολογίζει το Δώρο Χριστουγέννων για εκ περιτροπής (διαλείπουσα) εργασία: 1 ημερομίσθιο ανά 8 πραγματοποιηθέντα ημερομίσθια (πραγματικές ημέρες εργασίας 1/5–31/12). Χρησιμοποίησε ΠΑΝΤΑ αυτό το εργαλείο — μην υπολογίζεις εσύ.")
+    public BonusCalculators.BonusResult christmasBonusRotational(
+            @ToolParam(description = "Ημερομίσθιο σε ευρώ (ή συγκρίσιμος μισθός πλήρους απασχόλησης ÷ 25)") double dailyWage,
+            @ToolParam(description = "Πραγματικές ημέρες εργασίας (πραγματοποιηθέντα ημερομίσθια) στην περίοδο 1/5–31/12") int actualDaysWorked) {
+        return BonusCalculators.christmasRotational(dailyWage, actualDaysWorked);
     }
 
     @Tool(description = "Υπολογίζει το Δώρο Χριστουγέννων για ωρομίσθιο/κυμαινόμενες αποδοχές. Χρησιμοποίησε ΠΑΝΤΑ αυτό το εργαλείο — μην υπολογίζεις εσύ.")

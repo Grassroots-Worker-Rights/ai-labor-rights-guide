@@ -122,7 +122,8 @@ public final class LeaveCalculators {
         double hoursOwed = workingDays; // 1 hour per working day
         double divisor = (workWeek == 6) ? (40.0 / 6.0) : 8.0;
         double continuousDays = Math.round(hoursOwed / divisor);
-        double continuousMonths = round2(continuousDays / 25.0);
+        double workingDaysPerMonth = (workWeek == 6) ? 25.0 : (25.0 / 1.2);
+        double continuousMonths = round2(continuousDays / workingDaysPerMonth);
         return new MaternityResult(workingDays, hoursOwed, continuousDays, continuousMonths, windowEnd);
     }
 

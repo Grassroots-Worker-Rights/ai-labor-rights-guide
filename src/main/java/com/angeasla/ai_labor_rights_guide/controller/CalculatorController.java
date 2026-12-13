@@ -56,7 +56,7 @@ public class CalculatorController {
 
     @PostMapping("/overtime-rates")
     public WageCalculators.OvertimeRatesResult overtimeRates(@RequestBody OvertimeRatesRequest r) {
-        return WageCalculators.overtimeRates(r.monthlySalary(), r.hourlyWage(), r.legalMonthlySalary(), r.sixDay());
+        return WageCalculators.overtimeRates(r.monthlySalary(), r.hourlyWage(), r.legalMonthlySalary(), r.sixDay(), r.weeklyHours());
     }
 
     @PostMapping("/easter-bonus")
@@ -65,9 +65,14 @@ public class CalculatorController {
         return BonusCalculators.easterSalaried(r.monthlySalary(), r.workedDays(), year);
     }
 
+    @PostMapping("/easter-daily")
+    public BonusCalculators.BonusResult easterDaily(@RequestBody DailyBonusRequest r) {
+        return BonusCalculators.easterDaily(r.dailyWage(), r.workedDays());
+    }
+
     @PostMapping("/easter-part-time")
     public BonusCalculators.BonusResult easterPartTime(@RequestBody DailyBonusRequest r) {
-        return BonusCalculators.easterDaily(r.dailyWage(), r.workedDays());
+        return BonusCalculators.easterRotational(r.dailyWage(), r.workedDays());
     }
 
     @PostMapping("/easter-hourly")
@@ -80,9 +85,14 @@ public class CalculatorController {
         return BonusCalculators.christmasSalaried(r.monthlySalary(), r.workedDays());
     }
 
+    @PostMapping("/xmas-daily")
+    public BonusCalculators.BonusResult xmasDaily(@RequestBody DailyBonusRequest r) {
+        return BonusCalculators.christmasDaily(r.dailyWage(), r.workedDays());
+    }
+
     @PostMapping("/xmas-part-time")
     public BonusCalculators.BonusResult xmasPartTime(@RequestBody DailyBonusRequest r) {
-        return BonusCalculators.christmasDaily(r.dailyWage(), r.workedDays());
+        return BonusCalculators.christmasRotational(r.dailyWage(), r.workedDays());
     }
 
     @PostMapping("/xmas-hourly")
@@ -147,7 +157,7 @@ public class CalculatorController {
     }
 
     public record OvertimeRatesRequest(double monthlySalary, double hourlyWage,
-                                       double legalMonthlySalary, boolean sixDay) {
+                                       double legalMonthlySalary, boolean sixDay, double weeklyHours) {
     }
 
     public record SalariedBonusRequest(double monthlySalary, int workedDays, int year) {
