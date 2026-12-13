@@ -56,12 +56,13 @@ public class CalculatorController {
 
     @PostMapping("/overtime-rates")
     public WageCalculators.OvertimeRatesResult overtimeRates(@RequestBody OvertimeRatesRequest r) {
-        return WageCalculators.overtimeRates(r.monthlySalary(), r.hourlyWage(), r.legalMonthlySalary(), r.sixDay(), r.weeklyHours());
+        double weeklyHours = r.weeklyHours() != null ? r.weeklyHours() : 0.0;
+        return WageCalculators.overtimeRates(r.monthlySalary(), r.hourlyWage(), r.legalMonthlySalary(), r.sixDay(), weeklyHours);
     }
 
     @PostMapping("/easter-bonus")
     public BonusCalculators.BonusResult easterBonus(@RequestBody SalariedBonusRequest r) {
-        int year = r.year() > 0 ? r.year() : LocalDate.now().getYear();
+        int year = (r.year() != null && r.year() > 0) ? r.year() : LocalDate.now().getYear();
         return BonusCalculators.easterSalaried(r.monthlySalary(), r.workedDays(), year);
     }
 
@@ -157,10 +158,10 @@ public class CalculatorController {
     }
 
     public record OvertimeRatesRequest(double monthlySalary, double hourlyWage,
-                                       double legalMonthlySalary, boolean sixDay, double weeklyHours) {
+                                       double legalMonthlySalary, boolean sixDay, Double weeklyHours) {
     }
 
-    public record SalariedBonusRequest(double monthlySalary, int workedDays, int year) {
+    public record SalariedBonusRequest(double monthlySalary, int workedDays, Integer year) {
     }
 
     public record DailyBonusRequest(double dailyWage, int workedDays) {
